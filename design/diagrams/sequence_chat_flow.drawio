@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sequence" id="seq1">
+    <mxGraphModel dx="900" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Lifelines -->
+        <mxCell id="user" value="User (Streamlit)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="userLine" style="html=1;dashed=1;endArrow=none;" edge="1" parent="1" source="user">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="110" y="640" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="be" value="Backend (FastAPI)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="beLine" style="html=1;dashed=1;endArrow=none;" edge="1" parent="1" source="be">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="370" y="640" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="redis" value="Redis" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="redisLine" style="html=1;dashed=1;endArrow=none;" edge="1" parent="1" source="redis">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="600" y="640" /></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="llm" value="LLM (Ollama)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="llmLine" style="html=1;dashed=1;endArrow=none;" edge="1" parent="1" source="llm">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="810" y="640" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="m1" value="POST /messages/stream" style="html=1;" edge="1" parent="1" source="user" target="be">
+          <mxGeometry x="0.1" y="100" relative="1" as="geometry"><mxPoint as="sourcePoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m1b" style="edgeStyle=none;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="user" target="be">
+          <mxGeometry x="120" relative="1" as="geometry"><mxPoint x="110" y="120" as="sourcePoint"/><mxPoint x="370" y="120" as="targetPoint"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m2" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="redis">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="160" as="sourcePoint"/><mxPoint x="600" y="160" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2label" value="check + set chat_lock" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="m2">
+          <mxGeometry x="-0.2" relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m3" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="be">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="200" as="sourcePoint"/><mxPoint x="370" y="200" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3label" value="save user message (Postgres)" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="370" y="195" width="220" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m4" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="llm">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="240" as="sourcePoint"/><mxPoint x="810" y="240" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4label" value="astream(messages)" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="500" y="225" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m5" style="edgeStyle=none;html=1;dashed=1;" edge="1" parent="1" source="llm" target="be">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="810" y="290" as="sourcePoint"/><mxPoint x="370" y="290" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5label" value="token chunks (repeated)" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="500" y="275" width="160" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m6" style="edgeStyle=none;html=1;dashed=1;" edge="1" parent="1" source="be" target="user">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="330" as="sourcePoint"/><mxPoint x="110" y="330" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6label" value="SSE event: token (repeated)" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="180" y="315" width="180" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m7label" value="[loop breaks early if Redis stop:{id} flag set]" style="text;html=1;align=center;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="360" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m8" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="be">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="400" as="sourcePoint"/><mxPoint x="370" y="400" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8label" value="save assistant message (Postgres)" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="370" y="395" width="240" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m9" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="redis">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="440" as="sourcePoint"/><mxPoint x="600" y="440" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m9label" value="release chat_lock" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="420" y="425" width="140" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m10" style="edgeStyle=none;html=1;" edge="1" parent="1" source="be" target="user">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="370" y="480" as="sourcePoint"/><mxPoint x="110" y="480" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m10label" value="SSE event: done" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="1">
+          <mxGeometry x="180" y="465" width="140" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
