@@ -1,4 +1,4 @@
-# Chatbot
+# Implementing clone of chatgpt
 
 Design docs and diagrams: [`design/00_index.md`](design/00_index.md)
 
